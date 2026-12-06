@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk Desk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Risk Desk</h1>
+
+    <section id="calc">
+      <h2>Position size</h2>
+      <label>Account balance <input id="balance" type="number" value="1000"></label>
+      <label>Risk % <input id="riskPct" type="number" value="1" step="0.1"></label>
+      <label>Entry <input id="entry" type="number" step="any"></label>
+      <label>Stop loss <input id="stop" type="number" step="any"></label>
+      <label>Target (optional) <input id="target" type="number" step="any"></label>
+      <label>Value per 1.0 price move, per unit <input id="pointValue" type="number" value="1" step="any"></label>
+      <button id="calcBtn">Calculate</button>
+      <p id="calcOut"></p>
+    </section>
+
+    <section class="stats" id="stats">
+      <div><strong id="sTrades">0</strong>Trades</div>
+      <div><strong id="sWin">0%</strong>Win rate</div>
+      <div><strong id="sR">0</strong>Total R</div>
+    </section>
+
+    <section id="journal">
+      <h2>Journal</h2>
+      <label>Symbol <input id="jSymbol" placeholder="NAS100"></label>
+      <label>Direction
+        <select id="jDir"><option>Long</option><option>Short</option></select>
+      </label>
+      <label>Result in R (e.g. 2 or -1) <input id="jR" type="number" step="any"></label>
+      <label>Notes <textarea id="jNotes" rows="2"></textarea></label>
+      <button id="addTrade">Add trade</button>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Symbol</th><th>Dir</th><th>R</th><th>Notes</th><th></th></tr></thead>
+          <tbody id="tradeRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
